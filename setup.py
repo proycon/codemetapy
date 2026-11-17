@@ -15,7 +15,7 @@ def read(fname):
 
 setup(
     name = "CodeMetaPy",
-    version = "3.0.5", #also adapt in codemeta.json
+    version = "4.0.0", #also adapt in codemeta.json
     author = "Maarten van Gompel",
     author_email = "proycon@anaproy.nl",
     description = ("Generate and manage CodeMeta software metadata"),
@@ -41,7 +41,7 @@ setup(
     zip_safe=False,
     include_package_data=True,
     package_data = { 'codemeta': ['schema/crosswalk.csv', 'schema/codemeta.jsonld', 'templates/*.html','resources/*.css', 'resources/fa-*' ] },
-    install_requires=[ 'nameparser','importlib_metadata','BeautifulSoup4', 'rdflib >= 7.1.1','pyshacl >= 0.31.0', 'requests','lxml','pyyaml','pep517','tomlkit','pyproject_parser >= 0.14.0', 'setuptools'],
+    install_requires=[ 'nameparser','importlib_metadata','BeautifulSoup4', 'rdflib >= 7.6.0','pyshacl >= 0.40.2', 'requests','lxml','pyyaml','pep517','tomlkit','pyproject_parser >= 0.14.0', 'setuptools'],
     entry_points = {    'console_scripts': [ 'codemetapy = codemeta.codemeta:main' ] },
     cmdclass=cmdclass
 )
