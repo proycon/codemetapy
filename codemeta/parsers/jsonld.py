@@ -14,6 +14,7 @@ from codemeta.common import (
     CODEMETA_LOCAL_SOURCE,
     CODEMETA_SOURCE,
     CODEMETA2_SOURCE,
+    CODEMETA3_SOURCE,
     STYPE_SOURCE,
     STYPE_LOCAL_SOURCE,
     IODATA_LOCAL_SOURCE,
@@ -40,6 +41,7 @@ def rewrite_context(context: Union[list, str], args: AttribDict) -> list:
                 elif (
                     v.startswith("https://doi.org/10.5063/schema")
                     or v == CODEMETA_SOURCE
+                    or v == CODEMETA3_SOURCE
                     or v == CODEMETA2_SOURCE
                 ):
                     context[i] = CODEMETA_LOCAL_SOURCE
@@ -187,6 +189,28 @@ def codemeta2to3(g: Graph):
             g.remove((s,p,o))
             g.add((s,CODEMETA.isSourceCodeOf,o))
 
+def codemeta3to4(g: Graph):
+    """Convert codemeta 3 to codemeta 4"""
+
+    #Rewrite all http://schema.org namespaces to HTTPS
+    for s,p,o in g.triples((None, None, None)):
+        new_s = s
+        new_p = p
+        new_o = o
+        if isinstance(s, URIRef):
+            if s.startswith("http://schema.org/"):
+                new_s = URIRef(s.replace("http://schema.org", "https://schema.org"))
+        if isinstance(p, URIRef):
+            if p.startswith("http://schema.org/"):
+                new_p = URIRef(p.replace("http://schema.org", "https://schema.org"))
+        if isinstance(o, URIRef):
+            if o.startswith("http://schema.org/"):
+                new_o = URIRef(o.replace("http://schema.org", "https://schema.org"))
+        if new_s != s or new_p != p or new_o != o:
+            g.remove((s,p,o))
+            g.add((new_s,new_p,new_o))
+
+    #TODO
 
 def correct_wrong_uris(g: Graph, baseuri: Optional[str]):
     """Certain Literals should be URIRefs when possible, and some URIRefs are misinterpreted by rdflib and should be Literals."""
@@ -264,6 +288,7 @@ def parse_jsonld_data(
         ),
         args.baseuri,
     )
+    codemeta3to4(g) #yes, we deliberately do 3 to 4 before we do 2 to 3 even though that seems the wrong way round, because this updates the schema.org namespace from http to https if needed
     codemeta2to3(g)
     correct_wrong_uris(g, args.baseuri)
 

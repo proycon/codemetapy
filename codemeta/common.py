@@ -22,7 +22,7 @@ PROGLANG_PYTHON = {
     "url": "https://www.python.org",
 }
 
-SDO = Namespace("http://schema.org/")
+SDO = Namespace("https://schema.org/")
 
 CODEMETA = Namespace("https://codemeta.github.io/terms/")
 #Custom extensions not in codemeta/schema.org (yet), they are initially proposed in https://github.com/codemeta/codemeta/issues/271
@@ -39,7 +39,8 @@ ORCID = Namespace("http://orcid.org/")
 CODEMETAPY = Namespace("https://github.com/proycon/codemetapy/") #An extra internal namespace, usually not used for any serialisations
 
 SCHEMA_SOURCE = "https://schema.org" #even though URL is https:// the RDF IRIs are all http://!
-CODEMETA_SOURCE = "https://w3id.org/codemeta/3.0"
+CODEMETA_SOURCE = "https://w3id.org/codemeta/4.0"
+CODEMETA3_SOURCE = "https://w3id.org/codemeta/3.0"
 CODEMETA2_SOURCE = "https://doi.org/10.5063/schema/codemeta-2.0"
 STYPE_SOURCE = "https://w3id.org/software-types"
 IODATA_SOURCE = "https://w3id.org/software-iodata"
