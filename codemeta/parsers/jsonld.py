@@ -207,10 +207,24 @@ def codemeta3to4(g: Graph):
             if o.startswith("http://schema.org/"):
                 new_o = URIRef(o.replace("http://schema.org", "https://schema.org"))
         if new_s != s or new_p != p or new_o != o:
+            print(f"[CODEMETA 3 TO 4] Updating schema.org from HTTP to HTTPS: {new_s} {new_p} {new_o}",file=sys.stderr)
             g.remove((s,p,o))
             g.add((new_s,new_p,new_o))
 
-    #TODO
+    for s,p,o in g.triples((None, CODEMETA.softwareSuggestions, None)):
+        print(f"[CODEMETA 3 TO 4] Updating softwareSuggestions -> relatedSoftware",file=sys.stderr)
+        g.remove((s,p,o))
+        g.add((s,CODEMETA.relatedSoftware,o))
+
+    for s,p,o in g.triples((None, CODEMETA.encoding, None)):
+        print(f"[CODEMETA 3 TO 4] Updating encoding -> encodingFormat",file=sys.stderr)
+        g.remove((s,p,o))
+        g.add((s,SDO.encodingFormat,o))
+
+    for s,p,o in g.triples((None, CODEMETA.fileFormat, None)):
+        print(f"[CODEMETA 3 TO 4] Updating fileFormat -> encodingFormat",file=sys.stderr)
+        g.remove((s,p,o))
+        g.add((s,CODEMETA.encodingFormat,o))
 
 def correct_wrong_uris(g: Graph, baseuri: Optional[str]):
     """Certain Literals should be URIRefs when possible, and some URIRefs are misinterpreted by rdflib and should be Literals."""

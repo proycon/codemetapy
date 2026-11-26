@@ -6,7 +6,7 @@ import random
 import re
 import unicodedata
 
-from collections import Counter, defaultdict
+from collections import Counter
 from tempfile import gettempdir
 from rdflib import Graph, Namespace, URIRef, BNode, Literal
 from rdflib.namespace import RDF, RDFS, SKOS #type: ignore
