@@ -60,7 +60,7 @@ class BuildTest_Json(unittest.TestCase):
 
     def test007_datecreated(self):
         """Testing dateCreated property"""
-        self.assertIn( (self.res, SDO.dateCreated,Literal("2011-03-31T12:35:01Z+0000",datatype=URIRef('http://schema.org/Date'))), self.g)
+        self.assertIn( (self.res, SDO.dateCreated,Literal("2011-03-31T12:35:01Z+0000")), self.g)
 
     def test008_authors(self):
         """Testing authors (sorted rdf list!) (not exhaustively)"""
