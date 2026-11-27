@@ -89,7 +89,7 @@ def alt_sort_key(data) -> str:
 
 
 def sort_by_position(data: Union[list, dict, tuple, str]) -> Union[list, dict, str]:
-    """If list items have a position (schema:position) index, make sure to use it for sorting. If not, sort alphabetically of name of id"""
+    """If list items have a position (schema:position) index, make sure to use it for sorting. If not, sort alphabetically of name of id. Note that schema:position is removed from codemeta 4"""
     if isinstance(data, (list, tuple)):
         if any(isinstance(x, dict) and "position" in x for x in data):
             try:

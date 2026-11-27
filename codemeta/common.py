@@ -747,6 +747,13 @@ def reconcile(g: Graph, res: URIRef, args: AttribDict):
             g.remove((s,p,o))
             g.add((s,CODEMETA.developmentStatus,o))
 
+    #check ordered list integrity
+    for node in set(g.subjects(RDF.first, None)):
+        if g.value(node, RDF.rest) is None:
+            print("Missing rdf:rest:", node, file=sys.stderr)
+    for node in set(g.subjects(RDF.rest, None)):
+        if g.value(node, RDF.first) is None:
+            print("Missing rdf:first:", node, file=sys.stderr)
 
     if (res, SDO.license, URIRef("http://spdx.org/licenses/GPL-3.0-only")) in g and (res, SDO.license, URIRef("http://spdx.org/licenses/GPL-2.0-or-later")) in g:
         print(f"{HEAD} license conflict: found GPL-3.0-only and GPL-2.0-or-later, removing the latter",file=sys.stderr)
