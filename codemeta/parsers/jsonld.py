@@ -227,6 +227,12 @@ def codemeta3to4(g: Graph):
         g.remove((s,p,o))
         g.add((s,CODEMETA.encodingFormat,o))
 
+    # prefer new 'documentation' over existing softwareHelp (even though that once is still valid)
+    for s,p,o in g.triples((None, SDO.softwareHelp, None)):
+        print(f"[CODEMETA 3 TO 4] Updating softwareHelp -> documentation",file=sys.stderr)
+        g.remove((s,p,o))
+        g.add((s,CODEMETA.documentation,o))
+
 def correct_wrong_uris(g: Graph, baseuri: Optional[str]):
     """Certain Literals should be URIRefs when possible, and some URIRefs are misinterpreted by rdflib and should be Literals."""
     for s, p, o in g:

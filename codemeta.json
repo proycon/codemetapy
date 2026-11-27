@@ -108,7 +108,7 @@
         "Python 3.13",
         "Python 3.14"
     ],
-    "softwareHelp": [
+    "documentation": [
         {
             "@type": "WebSite",
             "name": "README: Installation and usage instructions",

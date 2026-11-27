@@ -83,9 +83,9 @@ class BuildTest_Json(unittest.TestCase):
         self.assertIn( (URIRef("https://huc.knaw.nl"), SDO.name, Literal("KNAW Humanities Cluster")), self.g, "Testing producer name")
         self.assertIn( (URIRef("https://huc.knaw.nl"), SDO.url, Literal("https://huc.knaw.nl")), self.g, "Testing producer url")
 
-    def test010_softwarehelp(self):
-        """Testing softwareHelp (not exhaustively)"""
-        self.assertIn( (self.res,SDO.softwareHelp, URIRef("https://frognlp.readthedocs.io")), self.g, "Testing softwareHelp")
+    def test010_documentation(self):
+        """Testing documentation (not exhaustively)"""
+        self.assertIn( (self.res,SDO.documentation, URIRef("https://frognlp.readthedocs.io")), self.g, "Testing softwareHelp")
         self.assertIn( (URIRef("https://frognlp.readthedocs.io"), RDF.type, SDO.WebSite), self.g, "Testing softwareHelp type")
 
     def test011_funder(self):
