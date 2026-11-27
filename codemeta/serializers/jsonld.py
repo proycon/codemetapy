@@ -348,9 +348,6 @@ def rewrite_context(context, addcontext=None) -> list:
     elif isinstance(context, str):
         context = rewrite_context([context])
 
-    if context and context[-1] == DEVIANT_CONTEXT:
-        # we strip the internal 'deviant' context so it's never explicitly outputted
-        context = context[:-1]
     return context
 
 
@@ -359,8 +356,7 @@ def serialize_to_jsonld(
 ) -> dict:
     """Serializes the RDF graph to JSON, taking care of 'object framing' for embedded nodes"""
 
-    #                                              v--- the internal 'deviant' context is required for the serialisation to work, it will be stripped later in rewrite_context()
-    context = [x[0] for x in init_context(args)] + [DEVIANT_CONTEXT]
+    context = [x[0] for x in init_context(args)]
     data = json.loads(g.serialize(format="json-ld", auto_compact=True, context=context))
 
     # rdflib doesn't do 'object framing' so we have to do it in this post-processing step

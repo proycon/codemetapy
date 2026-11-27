@@ -69,6 +69,7 @@ def rewrite_context(context: Union[list, str], args: AttribDict) -> list:
     if IODATA_LOCAL_SOURCE not in context:
         context.append(IODATA_LOCAL_SOURCE)
 
+    # For codemeta versions older than 4, we need to inject some 'deviant context' to properly parse the author/contributor ordered lists
     for key, value in DEVIANT_CONTEXT.items():
         if {key: value} not in context:
             context.append({key: value})
@@ -274,7 +275,9 @@ def parse_jsonld_data(
 ) -> Union[str, None]:
     # preprocess json
     if "@context" not in data:
-        data["@context"] = [x[0] for x in init_context(args)] + [DEVIANT_CONTEXT]
+        data["@context"] = [x[0] for x in init_context(args)]
+        if CODEMETA_SOURCE not in data["@context"]:
+            data["@context"] += [DEVIANT_CONTEXT]
         print(
             "    NOTE: Not a valid JSON-LD document, @context missing! Attempting to inject automatically...",
             file=sys.stderr,
