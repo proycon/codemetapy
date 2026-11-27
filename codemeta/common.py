@@ -301,7 +301,8 @@ def init_context(args: AttribDict):
         localfile = local.replace("file://","")
         if remote in ("http://schema.org", "https://schema.org","http://schema.org/", "https://schema.org/"):
             #schema.org does not do content negotation properly, instead it provides a link via a HEAD request, we don't support this but fake this step manually:
-            remote = "https://schema.org/docs/jsonldcontext.json"
+            #we also ensure we get the https-namespaced version
+            remote = "https://schema.org/version/latest/schemaorg-current-https.jsonld"
         if not os.path.exists(localfile) or args.no_cache:
             print(f"Downloading context from {remote}", file=sys.stderr)
             if remote.find("doi.org") != -1:
