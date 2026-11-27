@@ -276,8 +276,6 @@ def parse_jsonld_data(
     # preprocess json
     if "@context" not in data:
         data["@context"] = [x[0] for x in init_context(args)]
-        if CODEMETA_SOURCE not in data["@context"]:
-            data["@context"] += [DEVIANT_CONTEXT]
         print(
             "    NOTE: Not a valid JSON-LD document, @context missing! Attempting to inject automatically...",
             file=sys.stderr,
