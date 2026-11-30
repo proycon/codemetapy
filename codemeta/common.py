@@ -313,7 +313,7 @@ def init_context(args: AttribDict):
             r = requests.get(remote, headers={ "Accept": accept})
             r.raise_for_status()
             with open(localfile, 'wb') as f:
-                f.write(r.content)
+                f.write(r.content.replace(b"http://schema.org",b"https://schema.org")) #the HTTP->HTTPS rewrite is a hack so we can function even with vocabularies that reference old-style HTTP
 
     return sources
 
