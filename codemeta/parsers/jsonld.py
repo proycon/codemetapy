@@ -2,8 +2,10 @@ import sys
 import json
 import os
 from rdflib import Graph, URIRef, BNode, Literal
+from rdflib.namespace import RDF, RDFS, SKOS #type: ignore
 from typing import Union, IO, Optional
 from codemeta.common import (
+    ORDEREDLIST_PROPERTIES,
     PREFER_URIREF_PROPERTIES,
     PREFER_LITERAL_PROPERTIES,
     AttribDict,
@@ -17,6 +19,7 @@ from codemeta.common import (
     CODEMETA3_SOURCE,
     STYPE_SOURCE,
     STYPE_LOCAL_SOURCE,
+    IODATA_SOURCE,
     IODATA_LOCAL_SOURCE,
     init_context,
     DEVIANT_CONTEXT,
@@ -28,7 +31,9 @@ from codemeta.common import (
 def rewrite_context(context: Union[list, str], args: AttribDict) -> list:
     """Rewrite remote contexts to their local counterparts"""
     local_contexts = [x[0] for x in init_context(args)]
+    oldcodemeta = False
     if isinstance(context, list):
+        oldcodemeta = CODEMETA_SOURCE not in context #everything that is not v4 is old
         for i, v in enumerate(context):
             if isinstance(v, str):
                 if (
@@ -47,7 +52,7 @@ def rewrite_context(context: Union[list, str], args: AttribDict) -> list:
                     context[i] = CODEMETA_LOCAL_SOURCE
                 elif v.startswith(STYPE_SOURCE):
                     context[i] = STYPE_LOCAL_SOURCE
-                elif v.startswith(IODATA_LOCAL_SOURCE):
+                elif v.startswith(IODATA_SOURCE):
                     context[i] = IODATA_LOCAL_SOURCE
                 elif v.startswith(("file://", "//")) and v not in local_contexts:
                     raise Exception(
@@ -70,9 +75,10 @@ def rewrite_context(context: Union[list, str], args: AttribDict) -> list:
         context.append(IODATA_LOCAL_SOURCE)
 
     # For codemeta versions older than 4, we need to inject some 'deviant context' to properly parse the author/contributor ordered lists
-    for key, value in DEVIANT_CONTEXT.items():
-        if {key: value} not in context:
-            context.append({key: value})
+    if oldcodemeta:
+        for key, value in DEVIANT_CONTEXT.items():
+            if {key: value} not in context:
+                context.append({key: value})
     return context
 
 
@@ -139,6 +145,7 @@ def skolemize(g: Graph, baseuri: Optional[str] = None):
     """In-place skolemization, turns blank nodes into uris"""
     # unlike Graph.skolemize, this one is in-place and edits the same graph rather than returning a copy
     # also, if blank nodes have identical content, they receive the same stub ID based on a hash of the content
+    # Collection nodes are retained as blank nodes, otherwise the serialiser in rdflib fails
 
     if baseuri:
         authority = baseuri
@@ -155,12 +162,15 @@ def skolemize(g: Graph, baseuri: Optional[str] = None):
             hashes[s] = compute_hash(g, s)
 
     for s, p, o in g.triples((None, None, None)):
-        if isinstance(s, BNode):
+        if isinstance(s, BNode) and (s, RDF.first, None) not in g:
             g.remove((s, p, o))
-            # skolemize using hashes
-            s = URIRef(authority + basepath + "H" + "%016x" % hashes[s])
+            if s in hashes:
+                # skolemize using hashes
+                s = URIRef(authority + basepath + "H" + "%016x" % hashes[s])
+            else:
+                s = s.skolemize(authority=authority, basepath=basepath)
             g.add((s, p, o)) #type: ignore
-        if isinstance(o, BNode):
+        if isinstance(o, BNode) and (o, RDF.first, None) not in g:
             g.remove((s, p, o))
             if o in hashes:
                 # skolemize using hashes
@@ -236,6 +246,8 @@ def codemeta3to4(g: Graph):
 def correct_wrong_uris(g: Graph, baseuri: Optional[str]):
     """Certain Literals should be URIRefs when possible, and some URIRefs are misinterpreted by rdflib and should be Literals."""
     for s, p, o in g:
+        if isinstance(o, BNode):
+            continue
         new_obj = o
         if str(o).startswith("//"):
             # we interpret this as a schemeless URL and will blatantly assume HTTPS (which is the most common source when fetching info, but this may be wrong)
@@ -251,7 +263,7 @@ def correct_wrong_uris(g: Graph, baseuri: Optional[str]):
             # these often get misinterpreted if they're not URIs, because rdflib prepends its baseuri
             cwd = os.getcwd()
             prefixes = [
-                baseuri,
+                baseuri if baseuri else "__SHOULD-NEVER-MATCH__",
                 cwd + "/",
                 "file://" + cwd + "/",
                 cwd,
@@ -260,16 +272,19 @@ def correct_wrong_uris(g: Graph, baseuri: Optional[str]):
             ]
             for prefix in prefixes:
                 if prefix and str(o).startswith(prefix):
-                    new_obj = Literal(str(o)[len(prefix) :])
+                    new_obj = Literal(str(o)[len(prefix):])
                     break
         elif p in PREFER_LITERAL_PROPERTIES and not isinstance(o, Literal):
             # turn URIRefs into Literals for properties that prefer a literal
             new_obj = Literal(o)
+        elif (o, RDF.first, None) in g and not isinstance(o, URIRef):
+            new_obj = URIRef(str(o))
 
         # commit the change
         if new_obj != o:
             g.remove((s, p, o))
             g.add((s, p, new_obj)) #type: ignore
+
 
 
 def parse_jsonld_data(
@@ -311,7 +326,19 @@ def parse_jsonld_data(
     )
     codemeta3to4(g) #yes, we deliberately do 3 to 4 before we do 2 to 3 even though that seems the wrong way round, because this updates the schema.org namespace from http to https if needed
     codemeta2to3(g)
+    ensure_ordered_lists(g)
     correct_wrong_uris(g, args.baseuri)
 
-
     return founduri  # return found uri (if any)
+
+def ensure_ordered_lists(g: Graph):
+    for p in ORDEREDLIST_PROPERTIES:
+        for s,p,o in g.triples((None, p, None)):
+            if g.value(o, RDF.first) is None:
+                raise Exception(f"Missing rdf:first for {o} (object of {s}, {p})",)
+            #if (o, RDF.type, RDF.List) not in g:
+            #    #this is not marked as a list yet, turn it into one (not really needed)
+            #    print("adding list type ",s,p,o,file=sys.stderr)
+            #    g.add((o, RDF.type, RDF.List))
+
+
