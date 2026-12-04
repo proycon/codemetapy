@@ -899,7 +899,7 @@ def guess_interfacetype(g: Graph, res: Union[URIRef,BNode], args: AttribDict) ->
     if counter:
         interfacetype = max(counter)
         print(f"{HEAD} Guessing interface type {interfacetype} based on clues",file=sys.stderr)
-        targetres = URIRef(generate_uri(baseuri=args.baseuri, prefix="stub"))
+        targetres = URIRef(generate_uri(baseuri=args.baseuri, prefix=".well-known/genid"))
         g.set((targetres, RDF.type, interfacetype))
         name = g.value(res,SDO.name)
         if name:

@@ -151,10 +151,10 @@ def skolemize(g: Graph, baseuri: Optional[str] = None):
         authority = baseuri
         if authority[-1] != "/":
             authority += "/"
-        basepath = "stub/"
+        basepath = ".well-known/genid/"
     else:
         authority = "file://"  # for compatibility with rdflib
-        basepath = "/stub/"
+        basepath = "/.well-known/genid/"
 
     hashes = {}
     for s, p, o in g.triples((None, None, None)):
