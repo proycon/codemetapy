@@ -217,8 +217,17 @@ def codemeta3to4(g: Graph):
         if isinstance(o, URIRef):
             if o.startswith("http://schema.org/"):
                 new_o = URIRef(o.replace("http://schema.org", "https://schema.org"))
+        if isinstance(s, URIRef):
+            if s.startswith("https://codemeta.github.io/terms/"):
+                new_s = URIRef(s.replace("https://codemeta.github.io/terms/","https://w3id.org/codemeta/terms/"))
+        if isinstance(p, URIRef):
+            if p.startswith("https://codemeta.github.io/terms/"):
+                new_p = URIRef(p.replace("https://codemeta.github.io/terms/","https://w3id.org/codemeta/terms/"))
+        if isinstance(o, URIRef):
+            if o.startswith("https://codemeta.github.io/terms/"):
+                new_o = URIRef(o.replace("https://codemeta.github.io/terms/","https://w3id.org/codemeta/terms/"))
         if new_s != s or new_p != p or new_o != o:
-            print(f"[CODEMETA 3 TO 4] Updating schema.org from HTTP to HTTPS: {new_s} {new_p} {new_o}",file=sys.stderr)
+            print(f"[CODEMETA 3 TO 4] Updating schema.org from HTTP to HTTPS and/or codemeta namespace: {new_s} {new_p} {new_o}",file=sys.stderr)
             g.remove((s,p,o))
             g.add((new_s,new_p,new_o))
 

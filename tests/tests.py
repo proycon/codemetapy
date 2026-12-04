@@ -85,8 +85,8 @@ class BuildTest_Json(unittest.TestCase):
 
     def test010_documentation(self):
         """Testing documentation (not exhaustively)"""
-        self.assertIn( (self.res,SDO.documentation, URIRef("https://frognlp.readthedocs.io")), self.g, "Testing softwareHelp")
-        self.assertIn( (URIRef("https://frognlp.readthedocs.io"), RDF.type, SDO.WebSite), self.g, "Testing softwareHelp type")
+        self.assertIn( (self.res,CODEMETA.documentation, URIRef("https://frognlp.readthedocs.io")), self.g, "Testing documentation")
+        self.assertIn( (URIRef("https://frognlp.readthedocs.io"), RDF.type, SDO.WebSite), self.g, "Testing documentation type")
 
     def test011_funder(self):
         funders = [ x[2] for x in self.g.triples((self.res, SDO.funder, None)) ]
@@ -156,8 +156,8 @@ class BuildTest_Json(unittest.TestCase):
         self.assertTrue( all(isinstance(x, dict) and x['@type'] == "SoftwareApplication" for x in data['softwareRequirements']), "Testing softwareRequirements")
         self.assertTrue( all(isinstance(x, dict) and x['@type'] in ("CommandLineApplication","SoftwareLibrary") for x in data['isSourceCodeOf']), "Testing targetProducts")
         self.assertTrue( all(isinstance(x, dict) and x['@type'] in ("ScholarlyArticle","TechArticle") and isinstance(x['author'],list) and x['isPartOf']['@type'] == "PublicationIssue" for x in data['referencePublication']), "Testing referencePublication")
-        self.assertEqual(data['softwareHelp']['@id'], "https://frognlp.readthedocs.io", "Testing softwareHelp ID")
-        self.assertEqual(data['softwareHelp']['url'], "https://frognlp.readthedocs.io", "Testing softwareHelp URL")
+        self.assertEqual(data['documentation']['@id'], "https://frognlp.readthedocs.io", "Testing softwareHelp ID")
+        self.assertEqual(data['documentation']['url'], "https://frognlp.readthedocs.io", "Testing softwareHelp URL")
 
 
     def test100_serialisation_turtle(self):
