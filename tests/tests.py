@@ -165,7 +165,7 @@ class BuildTest_Json(unittest.TestCase):
         serialize(self.g, self.res, AttribDict({ "output": "ttl" }), self.contextgraph)
 
 
-class BuildTest2_Json(BuildTest_Json):
+class BuildTest_Json_2(BuildTest_Json):
     """Build codemeta.json from existing codemeta.json (basically a parse, validation/reconciliation and reserialisation), codemeta 2 version"""
 
     def setUp(self):
@@ -230,7 +230,7 @@ class BuildTest_SetupPy(unittest.TestCase):
         serialize(self.g, self.res, AttribDict({ "output": "ttl" }), self.contextgraph)
 
 
-class BuildTest_GithubAPI(unittest.TestCase):
+class BuildTestAPI_GithubAPI(unittest.TestCase):
     """Build codemeta.json from GitHub API"""
 
     def setUp(self):
@@ -250,12 +250,11 @@ class BuildTest_GithubAPI(unittest.TestCase):
         self.assertIn( (self.res, SDO.description, None), self.g) #doesn't test actual value
         self.assertIn( (self.res, SDO.keywords, Literal("codemeta")), self.g)
 
-class BuildTest_ForgejoAPI(unittest.TestCase):
+class BuildTestAPI_ForgejoAPI(unittest.TestCase):
     """Build codemeta.json from Codeberg API"""
 
     def setUp(self):
         #relies on automatically guessing the type
-        #deliberately picked software that is end-of-life and will not change much anymore
         self.g, self.res, self.args, self.contextgraph = build(inputsources=["https://codeberg.org/proycon/textsurf"])
 
     def test001_api(self):

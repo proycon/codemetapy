@@ -23,4 +23,4 @@ jobs:
           pip install --break-system-packages .
       - name: Test
         run: |
-          cd tests && python tests.py
+          cd tests && python tests.py -k "BuildTest_"
