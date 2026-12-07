@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Install dependencies
         run: |
-          apk add --no-cache python3 py3-lxml py3-setuptools py3-wheel py3-pip make nodejs
+          apk add --no-cache git python3 py3-lxml py3-setuptools py3-wheel py3-pip make nodejs
         #^-- nodejs is needed for the checkout runner
       - uses: actions/checkout@v7
         with:
