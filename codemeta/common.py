@@ -12,7 +12,7 @@ from rdflib import Graph, Namespace, URIRef, BNode, Literal
 from rdflib.namespace import RDF, RDFS, SKOS #type: ignore
 from typing import Union, Sequence, Optional,Generator
 from collections import OrderedDict
-from nameparser import HumanName
+import nameparser
 
 
 PROGLANG_PYTHON = {
@@ -687,10 +687,8 @@ def iter_ordered_list(g: Graph, subject: Union[URIRef, BNode], property: URIRef)
         collection = next_collection
 
 def parse_human_name(name):
-    humanname = HumanName(name.strip())
-    lastname = " ".join((humanname.middle, humanname.last)).strip()
-    return humanname.first, lastname
-
+    humanname = nameparser.parse(name.strip())
+    return humanname.given.strip(), humanname.family.strip()
 
 def get_last_component(uri):
     index = max(uri.rfind('#'), uri.rfind('/'))

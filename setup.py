@@ -41,7 +41,7 @@ setup(
     zip_safe=False,
     include_package_data=True,
     package_data = { 'codemeta': ['schema/crosswalk.csv', 'schema/codemeta.jsonld', 'templates/*.html','resources/*.css', 'resources/fa-*' ] },
-    install_requires=[ 'nameparser','importlib_metadata','BeautifulSoup4', 'rdflib >= 7.6.0','pyshacl >= 0.40.2', 'requests','lxml','pyyaml','pep517','tomlkit','pyproject_parser >= 0.14.0', 'setuptools'],
+    install_requires=[ 'nameparser >= 3.2.1','importlib_metadata','BeautifulSoup4', 'rdflib >= 7.6.0','pyshacl >= 0.40.2', 'requests','lxml','pyyaml','pep517','tomlkit','pyproject_parser >= 0.14.0', 'setuptools'],
     entry_points = {    'console_scripts': [ 'codemetapy = codemeta.codemeta:main' ] },
     cmdclass=cmdclass
 )
