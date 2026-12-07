@@ -17,9 +17,9 @@ from codemeta.common import (
     CODEMETA_SOURCE,
     CODEMETA2_SOURCE,
     CODEMETA3_SOURCE,
-    STYPE_SOURCE,
+    STYPE_SOURCE_LEGACY,
     STYPE_LOCAL_SOURCE,
-    IODATA_SOURCE,
+    IODATA_SOURCE_LEGACY,
     IODATA_LOCAL_SOURCE,
     init_context,
     DEVIANT_CONTEXT,
@@ -50,9 +50,9 @@ def rewrite_context(context: Union[list, str], args: AttribDict) -> list:
                     or v == CODEMETA2_SOURCE
                 ):
                     context[i] = CODEMETA_LOCAL_SOURCE
-                elif v.startswith(STYPE_SOURCE):
+                elif v.startswith(STYPE_SOURCE_LEGACY):
                     context[i] = STYPE_LOCAL_SOURCE
-                elif v.startswith(IODATA_SOURCE):
+                elif v.startswith(IODATA_SOURCE_LEGACY):
                     context[i] = IODATA_LOCAL_SOURCE
                 elif v.startswith(("file://", "//")) and v not in local_contexts:
                     raise Exception(

@@ -43,8 +43,10 @@ SCHEMA_SOURCE = "https://schema.org" #even though URL is https:// the RDF IRIs a
 CODEMETA_SOURCE = "https://w3id.org/codemeta/4.0"
 CODEMETA3_SOURCE = "https://w3id.org/codemeta/3.0"
 CODEMETA2_SOURCE = "https://doi.org/10.5063/schema/codemeta-2.0"
-STYPE_SOURCE = "https://w3id.org/software-types"
-IODATA_SOURCE = "https://w3id.org/software-iodata"
+STYPE_SOURCE = "https://w3id.org/software-types/2.0.0"
+IODATA_SOURCE = "https://w3id.org/software-iodata/2.0.0"
+STYPE_SOURCE_LEGACY = "https://w3id.org/software-types"
+IODATA_SOURCE_LEGACY = "https://w3id.org/software-iodata"
 
 REPOSTATUS_SOURCE = "https://raw.githubusercontent.com/jantman/repostatus.org/master/badges/latest/ontology.jsonld"
 
