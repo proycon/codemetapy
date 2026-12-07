@@ -5,7 +5,7 @@
  
 # Codemetapy
 
-Codemetapy is a command-line tool to work with the [codemeta ](https://codemeta.github.io) software metadata standard.
+Codemetapy is a command-line tool to work with the [codemeta](https://codemeta.github.io) software metadata standard.
 Codemeta builds upon [schema.org](https://schema.org) and defines a vocabulary for describing software source code. It
 maps various existing metadata standards to a unified vocabulary.
 
@@ -34,11 +34,11 @@ It can also read and manipulate existing `codemeta.json` files as well
 as parse simple AUTHORS/CONTRIBUTORS files. One of the most notable
 features of codemetapy is that it allows chaining to successively update
 a metadata description based on multiple sources. Codemetapy is used in
-that way by the [codemeta-harvester](https://github.com/proycon/codemeta-harvester). 
+that way by the [codemeta-harvester](https://codeberg.org/proycon/codemeta-harvester). 
 
 **Note:** If you are looking for an all-in-one solution to automatically
 generate a `codemeta.json` for your project, then
-*[codemeta-harvester](https://github.com/proycon/codemeta-harvester) is the
+*[codemeta-harvester](https://codeberg.org/proycon/codemeta-harvester) is the
 best place to start*. It is a higher-level tool that automatically invokes
 codemetapy on various sources it can automatically detect, and combined those into
 a single codemeta representation.
@@ -83,7 +83,7 @@ or even:
 `$ codemetapy -O codemeta.json codemeta.json codemeta2.json codemeta3.json`
 
 This makes use of an important characteristic of codemetapy which is *composition*. When you specify multiple input sources, they will be interpreted as referring to the same resource.
-Properties (on `schema:SoftwareSourceCode`) in the later resources will *overwrite* earlier properties. So if `codemeta3.json` specifies authors, all authors that were specified in `codemeta2.json` are lost rather than merged and the end result will have the authors from `codemeta3.json`. However, if `codemeta2.json` has a property that was not in `codemeta3.json`, say `deveopmentStatus`, then that will make it to the end rsult. In other words, the latest source always takes precedence. Any non-overlapping properties will be be merged. This functionality is heavily relied on by the higher-level tool [codemeta-harvester](https://github.com/proycon/codemeta-harvester).
+Properties (on `schema:SoftwareSourceCode`) in the later resources will *overwrite* earlier properties. So if `codemeta3.json` specifies authors, all authors that were specified in `codemeta2.json` are lost rather than merged and the end result will have the authors from `codemeta3.json`. However, if `codemeta2.json` has a property that was not in `codemeta3.json`, say `deveopmentStatus`, then that will make it to the end rsult. In other words, the latest source always takes precedence. Any non-overlapping properties will be be merged. This functionality is heavily relied on by the higher-level tool [codemeta-harvester](https://codeberg.org/proycon/codemeta-harvester).
 
 If you want to start from scratch and build using command line parameters, use `/dev/null` as input, and make sure to pass some identifier and code repository:
 
