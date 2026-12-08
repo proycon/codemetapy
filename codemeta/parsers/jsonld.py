@@ -21,6 +21,7 @@ from codemeta.common import (
     STYPE_LOCAL_SOURCE,
     IODATA_SOURCE_LEGACY,
     IODATA_LOCAL_SOURCE,
+    add_to_ordered_list,
     init_context,
     DEVIANT_CONTEXT,
     CODEMETA,
@@ -341,13 +342,16 @@ def parse_jsonld_data(
     return founduri  # return found uri (if any)
 
 def ensure_ordered_lists(g: Graph):
+    l = []
     for p in ORDEREDLIST_PROPERTIES:
         for s,p,o in g.triples((None, p, None)):
             if g.value(o, RDF.first) is None:
-                raise Exception(f"Missing rdf:first for {o} (object of {s}, {p})",)
-            #if (o, RDF.type, RDF.List) not in g:
-            #    #this is not marked as a list yet, turn it into one (not really needed)
-            #    print("adding list type ",s,p,o,file=sys.stderr)
-            #    g.add((o, RDF.type, RDF.List))
+                l.append((s,p,o))
+                g.remove((s,p,o))
+
+    if l:
+        for s,p,o in l:
+            print(f"Converting {s} {p} {o} to ordered list",file=sys.stderr)
+            add_to_ordered_list(g,s,p,o)
 
 
