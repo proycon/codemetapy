@@ -1,10 +1,22 @@
-<a id="v3.0.4"></a>
+# v4.0.0 - 2026-12-08
+
+This release is updated for codemeta 4.0; it still supports reading codemeta 2 and 3, but will automatically
+convert and serialize everything to codemeta 4.0. Note that codemeta 4.0 changed the schema.org namespace from
+http://schema.org to https://schema.org . The codemeta namespace itself changed from https://codemeta.github.io/terms
+to https://w3id.org/codemeta/terms . For a nice read-up on the changes in Codemeta 4, please read 
+<https://www.softwareheritage.org/2026/11/12/codemeta-v4-0-a-richer-vocabulary-for-software-metadata/>
+
+* Updated for Codemeta 4.0
+* Added Forgejo API support (for Codeberg)
+* Added contributor guidelines with no-LLM policy
+* Migrated from Github to Codeberg
+* Updated various dependencies
+
 # v3.0.4 - 2026-03-18
 
 * Dependency version bump for pyshacl and rdflib (thanks to [@AutumnIsilme](https://github.com/AutumnIsilme))
 * Dropped Python 3.8 support
 
-<a id="v3.0.3"></a>
 # v3.0.3 - 2025-04-24
 
 * Fixed a problem with missing authors/mails due to parsing errors ([#53](https://github.com/proycon/codemetapy/issues/53)), thanks also to [@willynilly](https://github.com/willynilly) 
@@ -12,21 +24,18 @@
 
 
 
-<a id="v3.0.2"></a>
 # v3.0.2 - 2025-04-17
 
 Minor update after 3.0.1 was mistagged; adds support for detecting "archived" repos at GitHub and derives repostatus from that (unsupported or abandoned).
 
 
 
-<a id="v3.0.1"></a>
 # v3.0.1 - 2025-04-17
 
 Minor update, adds support for detecting "archived" repos at GitHub and derives repostatus from that (unsupported or abandoned).
 
 
 
-<a id="v3.0.0"></a>
 # v3.0.0 - 2025-03-10
 
 This major release updates the codemeta library for use with codemeta v3. It will hence-forth output codemeta v3 data only. Codemeta v2 can still be read as input and will be automatically converted. See https://github.com/codemeta/codemeta/releases/tag/3.0 for the codemeta v3 release notes which illustrates the changes.  Some notable ones:
@@ -39,7 +48,6 @@ This major release updates the codemeta library for use with codemeta v3. It wil
 
 
 
-<a id="v2.5.3"></a>
 # v2.5.3 - 2024-06-14
 
 * Remove distutils and use setuptools (needed for Python 3.12 compatibility) [#50](https://github.com/proycon/codemetapy/issues/50)
@@ -47,7 +55,6 @@ This major release updates the codemeta library for use with codemeta v3. It wil
 
 
 
-<a id="v2.5.2"></a>
 # v2.5.2 - 2023-11-27
 
 * Fix incorrect parsing of version from dependencies (closes [#48](https://github.com/proycon/codemetapy/issues/48))
@@ -58,7 +65,6 @@ This major release updates the codemeta library for use with codemeta v3. It wil
 
 
 
-<a id="v2.5.1"></a>
 # v2.5.1 - 2023-09-18
 
 Features:
@@ -75,7 +81,6 @@ Bugfixes:
 
 
 
-<a id="v2.5.0"></a>
 # v2.5.0 - 2023-05-15
 
 * Split off all HTML generation code to a seperate project codemeta2html: https://github.com/proycon/codemeta2html
@@ -89,7 +94,6 @@ Bugfixes:
 
 
 
-<a id="v2.4.1"></a>
 # v2.4.1 - 2023-03-15
 
 Bugfix release:
@@ -103,7 +107,6 @@ Bugfix release:
 
 
 
-<a id="v2.4.0"></a>
 # v2.4.0 - 2023-03-02
 
 * nodejs: fixing parsing of contributors 
@@ -121,7 +124,6 @@ Bugfix release:
 
 
 
-<a id="v2.3.3"></a>
 # v2.3.3 - 2022-11-21
 
 Bugfix release:
@@ -130,14 +132,12 @@ Bugfix release:
 
 
 
-<a id="v2.3.2"></a>
 # v2.3.2 - 2022-11-09
 
 New feature in html visualisation: added support for aggregation of tools in groups/suites.
 
 
 
-<a id="v2.3.1"></a>
 # v2.3.1 - 2022-11-03
 
 Bugfixes:
@@ -149,7 +149,6 @@ New:
 
 
 
-<a id="v2.3.0"></a>
 # v2.3.0 - 2022-10-21
 
 This is a pretty big release with a lot of refactoring, bugfixes and various new features:
@@ -179,7 +178,6 @@ This is a pretty big release with a lot of refactoring, bugfixes and various new
 
 
 
-<a id="v2.2.2"></a>
 # v2.2.2 - 2022-09-12
 
 * jsonld serialization: serialize lists alphabetically by schema:name/@id/schema:identifier if schema:position is not used ([#26](https://github.com/proycon/codemetapy/issues/26))
@@ -189,7 +187,6 @@ This is a pretty big release with a lot of refactoring, bugfixes and various new
 
 
 
-<a id="v2.2.1"></a>
 # v2.2.1 - 2022-09-12
 
 * Re-implemented ``--no-extras`` parameter to skip extra (python) dependencies (closes [#24](https://github.com/proycon/codemetapy/issues/24))
@@ -198,7 +195,6 @@ This is a pretty big release with a lot of refactoring, bugfixes and various new
 
 
 
-<a id="v2.2.0"></a>
 # v2.2.0 - 2022-09-05
 
 * Many fixes and improvements
@@ -218,21 +214,18 @@ This is a pretty big release with a lot of refactoring, bugfixes and various new
 
 
 
-<a id="v2.1.0"></a>
 # v2.1.0 - 2022-06-09
 
 * Implemented support for handling projects with pyproject.toml [#17](https://github.com/proycon/codemetapy/issues/17) 
 
 
 
-<a id="v2.0.1"></a>
 # v2.0.1 - 2022-06-07
 
 Bugfix release: don't trip on packages without dependencies ([#16](https://github.com/proycon/codemetapy/issues/16))
 
 
 
-<a id="v2.0"></a>
 # v2.0 - 2022-05-17
 
 This is a major new release of codemetapy. It does introduce some backward-incompatible changes.
@@ -274,21 +267,18 @@ This release also comes with two related projects that rely on codemetapy, toget
 
 
 
-<a id="v0.3.5"></a>
 # v0.3.5 - 2020-10-15
 
 Added the ability to detect multiple authors [#5](https://github.com/proycon/codemetapy/issues/5) 
 
 
 
-<a id="v0.3.4"></a>
 # v0.3.4 - 2020-10-08
 
 Previous release was a bit premature, there was a bug related to [#4](https://github.com/proycon/codemetapy/issues/4) still that has now been fixed.
 
 
 
-<a id="v0.3.3"></a>
 # v0.3.3 - 2020-10-08
 
 * parse dependency versions and store them explicitly; don't stumble over extras (they will be processed as any other dependency, the 'extra' information bit does not get converted. [#4](https://github.com/proycon/codemetapy/issues/4)
@@ -298,21 +288,18 @@ Previous release was a bit premature, there was a bug related to [#4](https://gi
 
 
 
-<a id="v0.3.2"></a>
 # v0.3.2 - 2020-02-03
 
 Minor bugfix release: do add duplicate entrypoints
 
 
 
-<a id="v0.3.1"></a>
 # v0.3.1 - 2019-11-20
 
 Minor bugfix release: do not reset entrypoints when chaining
 
 
 
-<a id="v0.3.0"></a>
 # v0.3.0 - 2019-11-15
 
 This release makes some changes to the way codemetapy works:
@@ -329,42 +316,36 @@ Fixes:
 
 
 
-<a id="v0.2.2"></a>
 # v0.2.2 - 2019-09-09
 
 Minor update to entrypoint extension: attempt to automatically read the docstring for each entrypoint and use it as a description for the entrypoint metadata
 
 
 
-<a id="v0.2.1.1"></a>
 # v0.2.1.1 - 2019-01-16
 
 (Minor rerelease without changes just to trigger a DOI on Zenodo)
 
 
 
-<a id="v0.2.1"></a>
 # v0.2.1 - 2018-10-08
 
 * better failure and exit code if identifier was not found in registry
 
 
 
-<a id="v0.2.0"></a>
 # v0.2.0 - 2018-09-17
 
 * Added some simple support for converting debian package metadata from apt show to codemeta ([#1](https://github.com/proycon/codemetapy/issues/1))
 
 
 
-<a id="v0.1.6"></a>
 # v0.1.6 - 2018-08-31
 
 Minor bugfix release
 
 
 
-<a id="v0.1.5"></a>
 # v0.1.5 - 2018-08-30
 
 Minor update release:
@@ -373,21 +354,18 @@ Minor update release:
 
 
 
-<a id="v0.1.4"></a>
 # v0.1.4 - 2018-05-19
 
 * Bugfix release
 
 
 
-<a id="v0.1.3"></a>
 # v0.1.3 - 2018-05-10
 
 * Added a ``resolve()`` function that resolves nodes that only have an ``@id`` when such a node was previously introduced (not used internally yet)
 
 
 
-<a id="v0.1.2"></a>
 # v0.1.2 - 2018-05-02
 
 * making registry jsonld complaint
@@ -397,7 +375,6 @@ Minor update release:
 
 
 
-<a id="v0.1.1"></a>
 # v0.1.1 - 2018-04-23
 
 * Minor fix: omit empty fields, use lower case identifiers in registry
