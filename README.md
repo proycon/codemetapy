@@ -1,5 +1,4 @@
-[![Project Status: Active -- The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![Codeberg build](https://codeberg.org/proycon/codemetapy/badges/workflows/test.yaml/badge.svg?branch=master)](https://codeberg.org/proycon/codemetapy/actions)
+[![Project Status: Moved -- The project has been moved to a new location, and the version at that location should be considered authoritative.](https://www.repostatus.org/badges/latest/moved.svg)](https://www.repostatus.org/#moved)
 [![Latest release in the Python Package Index](https://img.shields.io/pypi/v/codemetapy)](https://pypi.org/project/codemetapy/)
 
 ***IMPORTANT NOTE: THIS PROJECT HAS MIGRATED FROM GITHUB TO [CODEBERG](https://codeberg.org/proycon/codemetapy) AND WILL NO LONGER BE UPDATED ON GITHUB !!!***
